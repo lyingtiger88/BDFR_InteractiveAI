@@ -7,130 +7,70 @@
   <a href="README.ru.md">Русский</a>
 </p>
 
-چارچوبی قابل‌استفاده‌مجدد برای **هوش مصنوعی تاکتیکی در Unreal Engine 5**.
+چارچوبی مستقل از پروژه برای هوش مصنوعی تاکتیکی و تعاملی در **Unreal Engine 5.8**.
 
-## هدف
+## امکانات
 
-BDFR Interactive AI به‌عنوان یک پلاگین مستقل از پروژه برای Unreal Engine طراحی شده تا رفتار دشمن‌ها و NPCها را مدیریت کند، از جمله:
+BDFR یک پلاگین Runtime مبتنی بر C++ با نقاط توسعه Blueprint است که زیرساخت رفتار NPCها و دشمنان را فراهم می‌کند. هسته فعلی شامل این موارد است:
 
-- گشت‌زنی و دیدبانی،
-- ادراک دیداری، شنیداری و تشخیص تهدید،
-- افزایش تدریجی شک و وضعیت هشدار،
-- بررسی موقعیت و جست‌وجو،
-- انتخاب و استفاده از کاور،
-- سلامت، جراحت و خونریزی،
-- فریاد کمک و تأثیر روانی روی نیروهای اطراف،
-- ارزیابی وضعیت هم‌تیمی و کمک‌رسانی،
-- تشخیص صدای شلیک و انفجار و اختلال موقت شنوایی،
-- سیستم‌های اختیاری اسارت، گروگان‌گیری و بازجویی،
-- درجه‌های سختی نظامی‌محور و حالت مخفی `SAS` با Persistent Hunt،
-- تشخیص غیرمستقیم بازیکن از طریق سایه و انعکاس برای Commando و SAS،
-- ردیابی ردپا در Sergeant / Commando / SAS و هوش مصنوعی سگ با ردیابی بو،
-- تعاملات زمینه‌ای،
-- یکپارچه‌سازی با `Behavior Tree` و `Blackboard`،
-- تصمیم‌گیری تاکتیکی مبتنی بر `EQS`،
-- Adapterهای اختیاری برای اتصال به سیستم‌های Locomotion و Combat پروژه میزبان.
+- ادراک AI شامل دید، شنوایی و دریافت آسیب.
+- Awareness پیوسته، سوءظن، حافظه آخرین موقعیت هدف و تأیید تهدید.
+- سلامت، جراحت، خونریزی، درخواست کمک و واکنش استرس AIهای اطراف.
+- ارزیابی وضعیت هم‌تیمی و درخواست کمک.
+- رویدادهای صوتی شلیک و انفجار و اختلال موقت شنوایی.
+- مدل‌های اختیاری تسلیم، مهار، گروگان‌گیری و بازجویی.
+- پروفایل‌های سختی، از جمله رفتار Persistent Hunt در درجه مخفی SAS.
+- ادراک غیرمستقیم از طریق سایه و سطوح بازتابنده.
+- ردیابی ردپای انسان و ردیابی بو و توجه سگ.
+- Interfaceهای عمومی برای Locomotion، Combat، Interaction، Assistance و Presentation.
+- زیرساخت هویت و نام‌گذاری NPC، پروفایل شخصیت مشترک و تصمیم‌گیری اولیه واکنش اجتماعی.
+
+## قابلیت جدید: هویت، شخصیت و واکنش اجتماعی NPC
+
+شاخه `feature/social-identity-world-integration` زیرساخت اولیه C++ این قابلیت‌ها را اضافه می‌کند:
+
+- هویت پایدار NPC با GUID، نام، نام خانوادگی، لقب، عنوان، شناسه فرهنگ، شناسه والدین و شماره نسخه هویت.
+- بانک نام فرهنگی و قانون قابل تنظیم برای انتقال نام خانوادگی.
+- پروفایل شخصیت قابل استفاده مجدد با ویژگی‌های پرخاشگری، اجتماعی‌بودن، خجالتی‌بودن، اعتمادبه‌نفس، بدگمانی، صبر و کنجکاوی.
+- اصلاح‌کننده‌های موقت شخصیت برای تغییرات احساسی یا موقعیتی.
+- تصمیم‌گیری واکنش اجتماعی بر اساس مدت نگاه، فاصله، خیره‌شدن تکراری، پرش تکراری و امتیاز ناهنجاری حرکتی که بازی میزبان ارسال می‌کند.
+- رویدادهای Blueprint برای اجرای دیالوگ، انیمیشن و حرکت توسط بازی میزبان.
+
+این نسخه زیرساخت اولیه است؛ شبیه‌ساز کامل نسل‌ها، سیستم دیالوگ یا بسته انیمیشن محسوب نمی‌شود. جزئیات در [راهنمای هویت، شخصیت و واکنش اجتماعی NPC](docs/NPC_IDENTITY_PERSONALITY_SOCIAL.md) آمده است.
 
 ## اصول طراحی
 
-- **بدون وابستگی مستقیم به ALS.** سیستم‌هایی مثل ALS، Motion Matching، Lyra یا Locomotion سفارشی از طریق Interface و Adapter متصل می‌شوند.
-- **هسته مستقل از پروژه.** منطق اختصاصی اسلحه، مأموریت، انیمیشن و کاراکتر بیرون از پلاگین باقی می‌ماند.
-- **معماری Component محور.** Perception، Awareness، Cover، Health و Interaction به‌صورت زیرسیستم‌های مستقل طراحی شده‌اند.
-- **تنظیمات Data-driven.** به‌جای وابستگی‌های Hard-coded از Settings و Gameplay Tags استفاده می‌شود.
-- **C++ سازگار با Blueprint.** هسته سیستم در C++ پیاده‌سازی شده و نقاط توسعه تمیز برای Blueprint ارائه می‌دهد.
+- **بدون وابستگی مستقیم به ALS.** اتصال ALS، Motion Matching، Lyra یا سیستم حرکتی سفارشی از طریق Interface و Adapter انجام می‌شود.
+- **هسته مستقل از پروژه.** منطق اختصاصی اسلحه، مأموریت، انیمیشن و کاراکتر در پروژه میزبان باقی می‌ماند.
+- **معماری Component محور.** زیرسیستم‌ها مستقل و قابل ترکیب هستند.
+- **تنظیمات Data-driven.** از Data Asset، تنظیمات و Gameplay Tag استفاده می‌شود.
+- **C++ سازگار با Blueprint.** تصمیم‌های Runtime از طریق توابع و Delegateها در دسترس Blueprint قرار می‌گیرند.
+- **اتصال جهان بازی از طریق Adapter.** اطلاعات خانواده، رابطه، وراثت و رویدادهای جهان Open World باید از طرف بازی میزبان تأمین شوند؛ BDFR ساختار یک بازی خاص را فرض نمی‌کند.
 
-## وضعیت فعلی پیاده‌سازی
+## راهنمای مخزن
 
-- [x] اسکلت پلاگین و Runtime Module
-- [x] مدل State اصلی AI
-- [x] مدل Awareness
-- [x] Developer Settings
-- [x] Interface عمومی Locomotion
-- [x] Interface عمومی Combat
-- [x] Interface عمومی Interaction
-- [x] Base AI Controller
-- [x] AI Perception: Sight
-- [x] AI Perception: Hearing
-- [x] AI Perception: Damage
-- [x] افزایش و کاهش تدریجی Awareness
-- [x] ذخیره آخرین موقعیت شناخته‌شده هدف
-- [x] حافظه Confirmed Threat
-- [x] وضعیت‌های سلامت و خونریزی
-- [x] فریاد درد و درخواست کمک خودکار
-- [x] Stress روانی برای AIهای نزدیک
-- [x] هدف و اولویت کمک‌رسانی به هم‌تیمی
-- [x] Assistance Interface
-- [x] رویدادهای صوتی شلیک و انفجار
-- [x] حالت‌های Ringing / Impaired / Deafened
-- [x] غیرفعال و فعال شدن موقت AI Hearing
-- [x] Blast Exposure با تأخیر متناسب با فاصله
-- [x] وضعیت‌های اختیاری Surrender / Restrained / Hostage
-- [x] مدل اختیاری Interrogation
-- [x] مدل False Statement و Information Reliability
-- [x] Captivity Presentation Interface
-- [x] Gameplay Tags
-- [x] درجه‌های سختی Recruit / Private / Sergeant / Commando
-- [x] Unlock دائمی درجه مخفی SAS پس از اتمام بازی روی Commando
-- [x] Persistent Hunt در SAS پس از شناسایی قطعی بازیکن
-- [x] تشخیص سایه در Commando / SAS
-- [x] تشخیص انعکاس در آینه، آب آرام و فلز براق در Commando / SAS
-- [x] ردیابی ردپا در Sergeant / Commando / SAS
-- [x] تولید Trail مستقل برای Footprint و Scent
-- [x] ردیابی بو برای سگ
-- [x] AI Controller سگ با حساسیت شنیداری بالاتر
-- [x] جهت‌گیری گوش و سر سگ به سمت صدا
-- [x] حالت توجه و اسکن محیط برای سگ
-- [x] Hookهای انیمیشن Engage و Bark برای سگ
-- [ ] همگام‌سازی Blackboard
-- [ ] Behavior Tree Tasks / Services
-- [ ] Patrol Route
-- [ ] Investigation / Search
-- [ ] Cover / EQS
-- [ ] Smart Object Integration
-- [ ] Squad Knowledge
+- [راهنمای شروع سریع](USER_GUIDE.md)
+- [معماری](docs/ARCHITECTURE.md)
+- [هویت، شخصیت و واکنش اجتماعی NPC](docs/NPC_IDENTITY_PERSONALITY_SOCIAL.md)
+- [اتصال به Project IGI](docs/PROJECT_IGI_INTEGRATION.md)
+- [سلامت، درخواست کمک و استرس اجتماعی](docs/HEALTH_DISTRESS_SOCIAL.md)
+- [سیستم شنوایی و صدا](docs/ACOUSTIC_HEARING.md)
+- [اسارت و بازجویی](docs/CAPTIVITY_INTERROGATION.md)
+- [سیستم درجه سختی](docs/DIFFICULTY_SYSTEM.md)
+- [ادراک غیرمستقیم بصری](docs/INDIRECT_VISUAL_PERCEPTION.md)
+- [ردیابی ردپا و هوش مصنوعی سگ](docs/TRACKING_CANINE_AI.md)
+- [انیمیشن توجه سگ](docs/CANINE_ATTENTION_ANIMATION.md)
 
-## معماری
+## سازگاری Unreal Engine
 
-```text
-BDFR_InteractiveAI
-├── Core
-├── Perception (via base AIController)
-├── Awareness
-├── Patrol
-├── Search
-├── Cover
-├── Interaction
-├── Behavior
-└── Interfaces
-```
-
-مستندات تکمیلی:
-
-- `docs/ARCHITECTURE.md`
-- `docs/HEALTH_DISTRESS_SOCIAL.md`
-- `docs/ACOUSTIC_HEARING.md`
-- `docs/CAPTIVITY_INTERROGATION.md`
-- `docs/DIFFICULTY_SYSTEM.md`
-- `docs/INDIRECT_VISUAL_PERCEPTION.md`
-- `docs/TRACKING_CANINE_AI.md`
-- `docs/CANINE_ATTENTION_ANIMATION.md`
-
-## هدف اولیه برای یکپارچه‌سازی
-
-اولین پروژه‌ای که BDFR با آن یکپارچه می‌شود `ProjectIGI_Remake` است که روی **Unreal Engine 5.8** و **ALS Refactored** اجرا می‌شود.
-
-خود پلاگین هیچ وابستگی مستقیمی به ALS ندارد. در ProjectIGI یک Adapter اختصاصی درخواست‌های BDFR را به Gait، Stance، Aiming و Look Behavior در ALS تبدیل می‌کند.
-
-برای جزئیات بیشتر:
-
-`docs/PROJECT_IGI_INTEGRATION.md`
+نسخه هدف: **Unreal Engine 5.8**. پلاگین هنوز Production Ready اعلام نشده است. پیش از انتشار، آن را با همان نسخه دقیق Engine پروژه میزبان Build و آزمایش کنید.
 
 ## وضعیت
 
-نسخه: **0.1.0 / Foundation**
+نسخه: **0.1.0 / Foundation**.
 
-مرحله بعدی توسعه شامل همگام‌سازی Blackboard و پیاده‌سازی Patrol / Observation است.
+توسعه هویت، شخصیت و واکنش اجتماعی در شاخه بالا Commit شده، اما هنوز با شاخه `main` ادغام نشده است. در این نشست ویرایش GitHub، Build واقعی با Unreal Engine 5.8 اجرا نشده است.
 
 ## مجوز
 
-هنوز License نهایی پروژه انتخاب نشده است.
+هنوز مجوز نرم‌افزاری انتخاب نشده است. تا زمان افزودن License، حقوق محتوا متعلق به مالک مخزن است.
