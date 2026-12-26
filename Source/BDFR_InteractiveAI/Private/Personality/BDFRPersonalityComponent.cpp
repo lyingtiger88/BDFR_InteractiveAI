@@ -35,7 +35,7 @@ FBDFRPersonalityTraits UBDFRPersonalityComponent::GetEffectiveTraits() const
     return Result;
 }
 
-void UBDFRPersonalityComponent::ApplyTemporaryModifier(FName ModifierId, const FBDFRPersonalityTraits& Modifier, float DurationSeconds)
+void UBDFRPersonalityComponent::ApplyTemporaryModifier(FName ModifierId, const FBDFRPersonalityModifier& Modifier, float DurationSeconds)
 {
     if (ModifierId.IsNone() || DurationSeconds <= 0.f || !GetWorld()) return;
     ActiveModifiers.RemoveAll([&](const FBDFRActiveModifier& M){ return M.Id == ModifierId; });
