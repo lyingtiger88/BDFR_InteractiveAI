@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
 #include "BDFRPersonalityTypes.generated.h"
 
 USTRUCT(BlueprintType)
