@@ -7,13 +7,14 @@ UBDFRIdentityComponent::UBDFRIdentityComponent()
 
 void UBDFRIdentityComponent::GenerateIdentity(UBDFRNameDatabase* Database)
 {
-    if (!Identity.PersistentId.IsValid()) Identity.PersistentId = FGuid::NewGuid();
+    const bool bHadIdentity = Identity.PersistentId.IsValid();
+    if (!bHadIdentity) Identity.PersistentId = FGuid::NewGuid();
     if (!Database) return;
     Identity.CultureId = Database->CultureId;
     if (Database->GivenNames.Num() > 0) Identity.GivenName = Database->GivenNames[FMath::RandHelper(Database->GivenNames.Num())];
     if (Database->FamilyNames.Num() > 0) Identity.FamilyName = Database->FamilyNames[FMath::RandHelper(Database->FamilyNames.Num())];
     if (Database->Nicknames.Num() > 0 && FMath::FRand() < 0.2f) Identity.Nickname = Database->Nicknames[FMath::RandHelper(Database->Nicknames.Num())];
-    ++Identity.IdentityRevision;
+    Identity.IdentityRevision = bHadIdentity ? Identity.IdentityRevision + 1 : 1;
 }
 
 void UBDFRIdentityComponent::InitializeChildIdentity(UBDFRNameDatabase* Database, const FBDFRIdentityRecord& ParentA, const FBDFRIdentityRecord& ParentB)
@@ -31,7 +32,6 @@ void UBDFRIdentityComponent::SetIdentity(const FBDFRIdentityRecord& NewIdentity)
 {
     Identity = NewIdentity;
     if (!Identity.PersistentId.IsValid()) Identity.PersistentId = FGuid::NewGuid();
-    ++Identity.IdentityRevision;
 }
 
 FText UBDFRIdentityComponent::GetDisplayName() const
