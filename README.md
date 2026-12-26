@@ -7,119 +7,70 @@
   <a href="README.ru.md">Русский</a>
 </p>
 
-Reusable tactical AI framework for Unreal Engine 5.
+Reusable, project-independent tactical and interactive AI framework for Unreal Engine 5.8.
 
-## Goal
+## What it provides
 
-BDFR Interactive AI is designed as a project-independent Unreal Engine plugin for enemy and NPC behaviors such as:
+BDFR is a C++ runtime plugin with Blueprint extension points for reusable NPC and enemy behavior. Its current foundation includes:
 
-- patrol and observation,
-- sight / hearing / threat perception,
-- suspicion and alert escalation,
-- investigation and search,
-- cover selection and cover behavior,
-- health / injury / bleeding,
-- distress calls and nearby psychological stress,
-- ally assessment and assistance requests,
-- gunshot / explosion acoustic events and temporary hearing impairment,
-- optional captivity / hostage / interrogation systems,
-- military-themed difficulty profiles with an unlockable hidden SAS persistent-hunt mode,
-- Commando/SAS indirect visual perception through shadows and reflective surfaces,
-- Sergeant/Commando/SAS footprint tracking and reusable canine scent-tracking AI,
-- contextual interaction,
-- Behavior Tree / Blackboard integration,
-- EQS-based tactical queries,
-- optional project adapters for locomotion and combat systems.
+- AI perception: sight, hearing, and damage.
+- Continuous awareness, suspicion, last-known-location memory, and threat confirmation.
+- Health, injury, bleeding, distress calls, and nearby-AI stress response.
+- Ally assessment and assistance requests.
+- Gunshot/explosion acoustic events and temporary hearing impairment.
+- Optional surrender, restraint, hostage, and interrogation models.
+- Difficulty profiles, including hidden SAS persistent-hunt behavior.
+- Indirect visual perception through shadows and reflective surfaces.
+- Human footprint tracking and canine scent tracking/attention hooks.
+- Generic locomotion, combat, interaction, assistance, and presentation interfaces.
+- NPC identity and name data assets, shared personality profiles, and foundational social-reaction decisions.
+
+## New: NPC identity, personality, and social reactions
+
+The `feature/social-identity-world-integration` branch adds the first C++ foundation for:
+
+- Persistent NPC identity records with GUIDs, names, nicknames, titles, culture IDs, parent IDs, and revision tracking.
+- Culture-specific name databases and configurable family-name inheritance.
+- Reusable personality profile assets with aggression, sociability, shyness, confidence, suspicion, patience, and curiosity traits.
+- Temporary personality modifiers for emotional or situational changes.
+- Contextual social reaction events based on gaze duration, distance, repeated staring, repeated jumping, and game-supplied movement anomaly scores.
+- Blueprint events for the host game to present reactions through dialogue, animation, and locomotion.
+
+This is a foundation, not a complete generational-life simulator or dialogue/animation package. See [NPC Identity, Personality & Social Reactions](docs/NPC_IDENTITY_PERSONALITY_SOCIAL.md).
 
 ## Design principles
 
 - **No direct ALS dependency.** ALS, Motion Matching, Lyra, or custom locomotion connect through interfaces/adapters.
-- **Project-independent core.** Game-specific weapon, mission, animation, and character code stays outside the plugin.
-- **Component-driven behavior.** Perception, awareness, cover, and interaction are isolated systems.
-- **Data-driven tuning.** Settings and tags are preferred over hard-coded project assumptions.
-- **Blueprint-friendly C++.** Core systems live in C++ and expose Blueprint extension points.
+- **Project-independent core.** Game-specific weapons, missions, animation graphs, and character logic stay in the host project.
+- **Component-driven behavior.** Systems are independently composable.
+- **Data-driven tuning.** Use Data Assets, settings, and Gameplay Tags instead of project-specific assumptions.
+- **Blueprint-friendly C++.** Runtime decisions are exposed through Blueprint-callable functions and delegates.
+- **World integration through adapters.** Open-world family, relationship, heredity, and world-event data must be supplied by the host game through explicit adapters; BDFR does not assume a particular game-world schema.
 
-## Current foundation
+## Repository guide
 
-- [x] Unreal plugin/module skeleton
-- [x] Core AI state model
-- [x] Awareness level model
-- [x] Developer settings
-- [x] Generic locomotion interface
-- [x] Generic combat interface
-- [x] Generic interaction interface
-- [x] Base AI Controller
-- [x] AI Perception: sight
-- [x] AI Perception: hearing
-- [x] AI Perception: damage
-- [x] Awareness accumulation / decay
-- [x] Last known target location
-- [x] Confirmed threat memory
-- [x] Health states and bleeding
-- [x] Automatic pain/help distress signals
-- [x] Nearby AI stress response
-- [x] Pending ally assistance target/urgency
-- [x] Assistance interface
-- [x] Gunshot and explosion acoustic events
-- [x] Cumulative ringing / impaired / deafened hearing states
-- [x] Temporary AI Hearing disable/recovery
-- [x] Distance-delayed blast exposure
-- [x] Optional surrender / restraint / hostage states
-- [x] Optional interrogation model
-- [x] False-statement / information-reliability model
-- [x] Captivity presentation interface
-- [x] Gameplay tags
-- [x] Recruit / Private / Sergeant / Commando difficulty profiles
-- [x] Hidden SAS difficulty unlock persistence
-- [x] SAS persistent-hunt state after confirmed player detection
-- [x] Commando/SAS shadow cue detection
-- [x] Commando/SAS mirror / calm-water / polished-metal reflection detection
-- [x] Sergeant/Commando/SAS footprint trail detection
-- [x] Reusable footprint + scent trail emitter
-- [x] Canine scent-tracking component
-- [x] Canine AI controller with enhanced hearing
-- [x] Directional canine ear/head attention to sound
-- [x] Canine environmental scanning state
-- [x] Canine engage/bark animation presentation hooks
-- [ ] Blackboard sync
-- [ ] Behavior Tree tasks/services
-- [ ] Patrol route
-- [ ] Investigation/search
-- [ ] Cover/EQS
-- [ ] Smart Object integration
-- [ ] Squad knowledge
+- [Quick Start User Guide](USER_GUIDE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [NPC Identity, Personality & Social Reactions](docs/NPC_IDENTITY_PERSONALITY_SOCIAL.md)
+- [Project IGI integration](docs/PROJECT_IGI_INTEGRATION.md)
+- [Health, distress, and social stress](docs/HEALTH_DISTRESS_SOCIAL.md)
+- [Acoustic hearing](docs/ACOUSTIC_HEARING.md)
+- [Captivity and interrogation](docs/CAPTIVITY_INTERROGATION.md)
+- [Difficulty system](docs/DIFFICULTY_SYSTEM.md)
+- [Indirect visual perception](docs/INDIRECT_VISUAL_PERCEPTION.md)
+- [Footprint and canine tracking](docs/TRACKING_CANINE_AI.md)
+- [Canine attention animation](docs/CANINE_ATTENTION_ANIMATION.md)
 
-## Architecture
+## Unreal Engine compatibility
 
-```text
-BDFR_InteractiveAI
-├── Core
-├── Perception (via base AIController)
-├── Awareness
-├── Patrol
-├── Search
-├── Cover
-├── Interaction
-├── Behavior
-└── Interfaces
-```
-
-See `docs/ARCHITECTURE.md`, `docs/HEALTH_DISTRESS_SOCIAL.md`, `docs/ACOUSTIC_HEARING.md`, `docs/CAPTIVITY_INTERROGATION.md`, `docs/DIFFICULTY_SYSTEM.md`, `docs/INDIRECT_VISUAL_PERCEPTION.md`, `docs/TRACKING_CANINE_AI.md`, and `docs/CANINE_ATTENTION_ANIMATION.md`.
-
-## Initial integration target
-
-The first integration target is `ProjectIGI_Remake`, running Unreal Engine 5.8 with ALS Refactored.
-
-The plugin itself remains independent from ALS. ProjectIGI supplies the adapter translating BDFR requests into ALS gait, stance, aiming, and look behavior.
-
-See `docs/PROJECT_IGI_INTEGRATION.md`.
+Target: **Unreal Engine 5.8**. The plugin is not yet declared production-ready. Build and test it against the exact engine installation used by the host project before shipping.
 
 ## Status
 
-Version: **0.1.0 / foundation**
+Version: **0.1.0 / foundation**.
 
-The next implementation block is Blackboard synchronization plus Patrol/Observation.
+The identity/personality/social-reaction work is currently on the feature branch above. It has been committed to that branch but has not yet been merged into `main`. No Unreal Engine 5.8 build has been run in this GitHub-only editing session.
 
 ## License
 
-License has not yet been selected.
+No license has been selected yet. All rights remain with the repository owner unless a license is added.
