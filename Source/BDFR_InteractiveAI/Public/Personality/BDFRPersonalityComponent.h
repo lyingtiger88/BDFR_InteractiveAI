@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "Personality/BDFRPersonalityTypes.h"
+#include "TimerManager.h"
 #include "BDFRPersonalityComponent.generated.h"
 
 UCLASS(ClassGroup=(BDFR), meta=(BlueprintSpawnableComponent))
@@ -26,7 +27,7 @@ public:
     FBDFRPersonalityTraits GetEffectiveTraits() const;
 
     UFUNCTION(BlueprintCallable, Category="BDFR|Personality")
-    void ApplyTemporaryModifier(FName ModifierId, const FBDFRPersonalityTraits& Modifier, float DurationSeconds);
+    void ApplyTemporaryModifier(FName ModifierId, const FBDFRPersonalityModifier& Modifier, float DurationSeconds);
 
 protected:
     virtual void BeginPlay() override;
@@ -35,7 +36,7 @@ private:
     struct FBDFRActiveModifier
     {
         FName Id;
-        FBDFRPersonalityTraits Traits;
+        FBDFRPersonalityModifier Traits;
         float ExpiresAt = 0.0f;
     };
     TArray<FBDFRActiveModifier> ActiveModifiers;
