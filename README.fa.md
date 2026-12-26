@@ -49,7 +49,8 @@ BDFR یک پلاگین Runtime مبتنی بر C++ با نقاط توسعه Blue
 
 ## راهنمای مخزن
 
-- [راهنمای شروع سریع](USER_GUIDE.md)
+- [راهنمای شروع سریع فارسی](USER_GUIDE.fa.md)
+- [راهنمای شروع سریع انگلیسی](USER_GUIDE.md)
 - [معماری](docs/ARCHITECTURE.md)
 - [هویت، شخصیت و واکنش اجتماعی NPC](docs/NPC_IDENTITY_PERSONALITY_SOCIAL.md)
 - [اتصال به Project IGI](docs/PROJECT_IGI_INTEGRATION.md)
